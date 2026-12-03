@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>@ViewData["Title"] — TradingCompany</title><link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/></head><body><header><a class="brand" asp-controller="Home" asp-action="Index">TRADING <small>COMPANY / 14</small></a><nav>
+@if (User.Identity?.IsAuthenticated == true) {
+<a asp-controller="Home" asp-action="Index">Головна</a>
+@if(User.IsInRole(AuthService.ManagerRole)) { <a asp-controller="Products" asp-action="Index">Товари та залишки</a><a asp-controller="Orders" asp-action="Index">Активні замовлення</a><a asp-controller="Orders" asp-action="Create">Нове замовлення</a> }
+<span class="identity">@User.Identity.Name</span><form asp-controller="Account" asp-action="Logout" method="post"><button class="danger">Вийти</button></form>
+}</nav></header><main>@RenderBody()</main><footer>TradingCompany · IW3 · Менеджер складу</footer>@await RenderSectionAsync("Scripts",required:false)</body></html>

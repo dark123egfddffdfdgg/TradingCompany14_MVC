@@ -1,0 +1,5 @@
+@{ViewData["Title"]="Головна";}
+<section class="panel hero"><span class="eyebrow">РОБОЧЕ МІСЦЕ / IW3</span><h1>Вітаємо, @User.Identity?.Name!</h1>
+@if(User.IsInRole(AuthService.ManagerRole)) { <p>Переглядайте товари та залишки, шукайте й сортуйте записи, створюйте та редагуйте замовлення постачальникам.</p><div class="actions"><a class="btn" asp-controller="Products" asp-action="Index">Переглянути товари</a><a class="btn" asp-controller="Orders" asp-action="Create">Створити замовлення</a></div> }
+else { <p>Ви увійшли в систему, але не маєте прав менеджера складу. Робочі розділи недоступні.</p> }
+</section>

@@ -1,0 +1,3 @@
+@model List<OrderSummaryVm>
+@{ViewData["Title"]="Активні замовлення";}
+<div class="heading"><h1>Активні замовлення</h1><a class="btn" asp-action="Create">+ Нове замовлення</a></div>@if(TempData["Message"] is string msg){<p class="success">@msg</p>}<section class="panel scroll"><table><thead><tr><th>ID</th><th>Постачальник</th><th>Дата</th><th>Статус</th><th>Сума</th><th>Дія</th></tr></thead><tbody>@foreach(var o in Model){<tr><td>@o.Id</td><td>@o.Supplier</td><td>@o.Date.ToString("yyyy-MM-dd")</td><td>@o.Status</td><td>@o.Total.ToString("F2")</td><td><a asp-action="Edit" asp-route-id="@o.Id">Редагувати</a></td></tr>}</tbody></table></section>

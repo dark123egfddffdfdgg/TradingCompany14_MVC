@@ -1,0 +1,3 @@
+@model LoginVm
+@{ViewData["Title"]="Вхід";}
+<section class="panel login"><span class="eyebrow">TRADING COMPANY</span><h1>Вхід до системи</h1><form method="post" asp-action="Login"><div asp-validation-summary="All" class="validation"></div><label asp-for="Login">Логін</label><input asp-for="Login" autocomplete="username"/><label asp-for="Password">Пароль</label><input asp-for="Password" type="password" autocomplete="current-password"/><button>Увійти</button></form></section>
